@@ -1,97 +1,209 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TV Remote Controller
 
-# Getting Started
+A modern, feature-rich TV remote control app built with React Native and TypeScript. Control your smart TV from your Android device with a beautiful, intuitive interface.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![TV Remote App](https://via.placeholder.com/300x600/0A0A0A/FFFFFF?text=TV+Remote+App)
 
-## Step 1: Start Metro
+## Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🎮 Remote Control
+- **Directional Pad**: Navigate menus with ease
+- **Volume & Channel Controls**: Dedicated buttons for quick access
+- **Media Controls**: Play, pause, stop, rewind, fast-forward
+- **Number Pad**: Direct channel entry
+- **App Shortcuts**: Quick launch Netflix, YouTube, Prime Video, Disney+, and more
+- **Color Buttons**: Red, Green, Yellow, Blue buttons for interactive TV features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 📺 TV Discovery
+- **Auto Discovery**: Automatically finds TVs on your WiFi network
+- **Multiple Protocols**: Supports Samsung, LG, Roku, Android TV, and more
+- **Manual Addition**: Add TVs by IP address
+- **Device Management**: Save and manage multiple TVs
 
-```sh
-# Using npm
-npm start
+### 🎨 Modern UI
+- **Dark Theme**: Easy on the eyes with a sleek dark interface
+- **Haptic Feedback**: Feel every button press
+- **Smooth Animations**: Polished transitions and interactions
+- **Responsive Layout**: Works on various screen sizes
 
-# OR using Yarn
-yarn start
+### 📱 Supported TV Brands
+- Samsung Smart TV (Tizen)
+- LG Smart TV (webOS)
+- Sony Android TV
+- Roku TV
+- Android TV / Google TV
+- TCL Roku TV
+- Hisense VIDAA
+- Philips Android TV
+- Panasonic Smart TV
+- Vizio SmartCast
+- Sharp Smart TV
+- Toshiba Fire TV
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- Java Development Kit (JDK 17)
+- Android Studio
+- Android SDK
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd TVRemoteController
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Start Metro bundler**
+   ```bash
+   npm start
+   # or
+   yarn start
+   ```
+
+4. **Run on Android**
+   ```bash
+   npm run android
+   # or
+   yarn android
+   ```
+
+### Building Release APK
+
+```bash
+cd android
+./gradlew assembleRelease
 ```
 
-## Step 2: Build and run your app
+The APK will be located at `android/app/build/outputs/apk/release/app-release.apk`
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Usage
 
-### Android
+### Connecting to Your TV
 
-```sh
-# Using npm
-npm run android
+1. **Ensure your phone and TV are on the same WiFi network**
 
-# OR using Yarn
-yarn android
+2. **Open the app** - It will automatically scan for TVs
+
+3. **Select your TV** from the discovered devices list
+
+4. **Pair if required** - Some TVs require pairing confirmation
+
+5. **Start controlling!**
+
+### Manual Connection
+
+If your TV isn't discovered automatically:
+
+1. Tap the connection status card
+2. Tap "Add Device Manually"
+3. Enter your TV's IP address
+4. Select the TV brand/type
+5. Save and connect
+
+### App Shortcuts
+
+Quick launch popular streaming apps:
+- **Netflix**: Red button with movie icon
+- **YouTube**: Red play button
+- **Prime Video**: Blue shopping bag
+- **Disney+**: Blue castle icon
+
+## Architecture
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── RemoteButton.tsx
+│   ├── DirectionalPad.tsx
+│   ├── VolumeControl.tsx
+│   ├── AppShortcuts.tsx
+│   ├── Numpad.tsx
+│   ├── MediaControls.tsx
+│   └── ConnectionStatus.tsx
+├── screens/             # Screen components
+│   ├── RemoteScreen.tsx
+│   ├── DevicesScreen.tsx
+│   └── SettingsScreen.tsx
+├── services/            # Business logic
+│   ├── TVDiscovery.ts   # Network discovery
+│   ├── TVController.ts  # TV control protocols
+│   └── Storage.ts       # Local storage
+├── context/             # React Context
+│   └── AppContext.tsx   # Global state management
+├── types/               # TypeScript types
+│   └── index.ts
+└── utils/               # Utility functions
 ```
 
-### iOS
+## TV Control Protocols
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### Samsung Smart TV
+- Uses WebSocket connection on port 8001/8002
+- Requires pairing for newer models
+- Supports Tizen OS
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### LG webOS
+- WebSocket connection
+- Requires client key for authentication
+- Supports webOS 3.0+
 
-```sh
-bundle install
-```
+### Roku
+- HTTP REST API on port 8060
+- ECP (External Control Protocol)
+- No authentication required
 
-Then, and every time you update your native dependencies, run:
+### Android TV
+- ADB over network or vendor-specific protocols
+- Google Cast protocol support
+- Supports most Android TV devices
 
-```sh
-bundle exec pod install
-```
+## Troubleshooting
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### TV Not Found
+- Ensure phone and TV are on the same WiFi network
+- Check if TV has remote control enabled in settings
+- Try manual IP entry
+- Restart your TV and router
 
-```sh
-# Using npm
-npm run ios
+### Connection Failed
+- Check TV's IP address hasn't changed
+- Verify TV supports network remote control
+- Some TVs require enabling "Remote Control" or "Mobile App" in settings
 
-# OR using Yarn
-yarn ios
-```
+### Commands Not Working
+- Ensure TV is properly paired
+- Try reconnecting to the TV
+- Check if TV firmware is up to date
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Permissions
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+The app requires the following permissions:
+- **Internet**: Connect to TVs over network
+- **Network State**: Check WiFi connection
+- **WiFi State**: Get network information
+- **Vibration**: Haptic feedback
+- **Wake Lock**: Keep connection alive
 
-## Step 3: Modify your app
+## Contributing
 
-Now that you have successfully run the app, let's make changes!
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## License
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+MIT License - see LICENSE file for details
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Acknowledgments
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- React Native community
+- TV control protocol documentation from various manufacturers
+- Icon library: MaterialCommunityIcons
